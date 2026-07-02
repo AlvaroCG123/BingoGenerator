@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 // Tipagens
 type BingoColumn = (number | string)[];
@@ -31,7 +31,7 @@ const generateCardNumbers = (maxNumber: number): BingoCardData => {
 
   const bCol = getUniqueNumbers(1, colSize, 5);
   const iCol = getUniqueNumbers(colSize + 1, colSize * 2, 5);
-  const nCol = getUniqueNumbers(colSize * 2 + 1, colSize * 3, 4);
+  const nCol: BingoColumn = getUniqueNumbers(colSize * 2 + 1, colSize * 3, 4);
   const gCol = getUniqueNumbers(colSize * 3 + 1, colSize * 4, 5);
   const oCol = getUniqueNumbers(colSize * 4 + 1, maxNumber, 5);
 
@@ -98,7 +98,7 @@ const BingoCard = ({ data, round }: { data: BingoCardData; round: number }) => (
 );
 
 // Componente Principal
-export default function BingoGenerator() {
+export default function App() {
   const [maxNumber, setMaxNumber] = useState<number>(75);
   const [pagesCount, setPagesCount] = useState<number>(1);
   const [pages, setPages] = useState<PageData[]>([]);
@@ -197,7 +197,7 @@ export default function BingoGenerator() {
                 {/* Header Estilo Cartaz Central */}
                 <div className="w-[320px] mt-2 flex justify-center flex-shrink-0 z-0 px-2">
                   <div className="text-center transform -skew-x-3 w-full">
-                    <div className="bg-blue-900 p-4 rounded-xl shadow-xl border-[4px] border-white outline outline-[3px] outline-blue-900 relative">
+                    <div className="bg-blue-900 p-4 rounded-xl shadow-xl border-[4px] border-white outline-[3px] outline-blue-900 relative">
                       <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs font-black px-4 py-1 rounded-full uppercase border-2 border-white tracking-widest whitespace-nowrap">
                         Muita Sorte!
                       </div>
